@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="output"></div>
+    <script>
+        class Employee {
+    constructor(name, position, department, salary) {
+        this.name = name;
+        this.position = position;
+        this.department = department;
+        this.salary = salary;
+    }
+}
+const employees = [
+    new Employee("Іван Петренко", "Менеджер", "Кредитний", 25000),
+    new Employee("Олена Коваль", "Касир", "Операційний", 18000),
+    new Employee("Максим Бондар", "Аналітик", "Фінансовий", 30000),
+    new Employee("Наталія Шевчук", "Юрист", "Правовий", 28000)
+];
+class EmpTable {
+    constructor(employees) {
+        this.employees = employees;
+    }
+
+    getHtml() {
+        let html = `
+            <table border="1" cellpadding="8" cellspacing="0">
+                <tr>
+                    <th>Імʼя</th>
+                    <th>Посада</th>
+                    <th>Відділ</th>
+                    <th>Зарплатня</th>
+                </tr>
+        `;
+
+        this.employees.forEach(emp => {
+            html += `
+                <tr>
+                    <td>${emp.name}</td>
+                    <td>${emp.position}</td>
+                    <td>${emp.department}</td>
+                    <td>${emp.salary}</td>
+                </tr>
+            `;
+        });
+
+        html += `</table>`;
+        return html;
+    }
+}
+
+const empTable = new EmpTable(employees);
+document.getElementById("output").innerHTML = empTable.getHtml();
+
+//2
+class StyledEmpTable extends EmpTable {
+    constructor(employees) {
+        super(employees);
+    }
+
+    getStyles() {
+        return `
+            <style>
+                table {
+                    border-collapse: collapse;
+                    width: 70%;
+                    margin: 20px auto;
+                    font-family: Arial, sans-serif;
+                }
+                th {
+                    background-color: #2c3e50;
+                    color: white;
+                    padding: 10px;
+                }
+                td {
+                    padding: 8px;
+                    text-align: center;
+                }
+                tr:nth-child(even) {
+                    background-color: #f2f2f2;
+                }
+                tr:hover {
+                    background-color: #dfe6e9;
+                }
+            </style>
+        `;
+    }
+
+    getHtml() {
+        return this.getStyles() + super.getHtml();
+    }
+}
+
+const styledTable = new StyledEmpTable(employees);
+document.getElementById("output").innerHTML = styledTable.getHtml();
+    </script>
+</body>
+</html>
